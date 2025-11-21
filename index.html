@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Steel Carbon Calculator</title>
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap"
+                rel="stylesheet">
+
+        <!-- Chart.js -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+        <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+        <!-- Login Overlay -->
+        <div id="login-container" class="login-container">
+                <div class="login-card">
+                        <div class="login-header">
+                                <h1>Carbon<span class="highlight">Track</span></h1>
+                                <p class="subtitle">Steel Emission Management</p>
+                        </div>
+                        <div class="login-form">
+                                <div class="input-group">
+                                        <label>Username</label>
+                                        <input type="text" id="username" placeholder="Enter username">
+                                </div>
+                                <div class="input-group">
+                                        <label>Password</label>
+                                        <input type="password" id="password" placeholder="Enter password">
+                                </div>
+                                <button id="login-btn" class="primary-btn">Access Portal</button>
+                                <p id="login-error" class="error-msg"></p>
+                        </div>
+                </div>
+        </div>
+
+        <!-- Main Application -->
+        <div id="app-container" class="app-container hidden">
+
+                <header class="main-header">
+                        <div class="logo-area">
+                                <!-- SVG Icon for Steel/Factory -->
+                                <svg class="logo-icon" width="40" height="40" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M2 22h20"></path>
+                                        <path d="M6 22V12c0-1.1.9-2 2-2h8c1.1 0 2 .9 2 2v10"></path>
+                                        <path d="M6 18h12"></path>
+                                        <path d="M6 14h12"></path>
+                                        <path d="M10 2v8"></path>
+                                        <path d="M14 2v8"></path>
+                                        <path d="M10 2h4"></path>
+                                </svg>
+                                <h1>Carbon<span class="highlight">Track</span></h1>
+                        </div>
+                        <p class="subtitle">Advanced Steel Emission Calculator</p>
+                </header>
+
+                <nav class="tabs">
+                        <button class="tab-btn active" data-tab="scope1">
+                                <span class="tab-icon">🔥</span> Scope 1 <span class="tab-desc">Direct</span>
+                        </button>
+                        <button class="tab-btn" data-tab="scope2">
+                                <span class="tab-icon">⚡</span> Scope 2 <span class="tab-desc">Indirect</span>
+                        </button>
+                        <button class="tab-btn" data-tab="scope3">
+                                <span class="tab-icon">🏗️</span> Scope 3 <span class="tab-desc">Precursors</span>
+                        </button>
+                        <button class="tab-btn" data-tab="summary">
+                                <span class="tab-icon">📊</span> Summary <span class="tab-desc">Report</span>
+                        </button>
+                </nav>
+
+                <main class="content-area">
+                        <!-- Scope 1 Section -->
+                        <section id="scope1" class="tab-content active">
+                                <div class="card">
+                                        <div class="card-header">
+                                                <h2>Scope 1: Direct Emissions</h2>
+                                                <p>Emissions from combustion and processes within the plant boundary.
+                                                </p>
+                                        </div>
+
+                                        <div class="input-group">
+                                                <label>Total Steel Production (tonnes)</label>
+                                                <input type="number" id="steel-production" placeholder="e.g., 10000"
+                                                        value="1000">
+                                                <small>Used for intensity calculations</small>
+                                        </div>
+                                        <div class="divider"></div>
+
+                                        <h3>Raw Material Preparation</h3>
+                                        <div class="grid-2">
+                                                <div class="input-group"><label>Beneficiation Plant
+                                                                (tCO2e)</label><input type="number"
+                                                                class="calc-input s1-input" placeholder="0"></div>
+                                                <div class="input-group"><label>Pelletisation (tCO2e)</label><input
+                                                                type="number" class="calc-input s1-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>Coke Oven (tCO2e)</label><input
+                                                                type="number" class="calc-input s1-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>Sinter Plant (tCO2e)</label><input
+                                                                type="number" class="calc-input s1-input"
+                                                                placeholder="0"></div>
+                                        </div>
+
+                                        <h3>Iron & Steel Making</h3>
+                                        <div class="grid-2">
+                                                <div class="input-group"><label>Blast Furnace (tCO2e)</label><input
+                                                                type="number" class="calc-input s1-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>BOF Converter (tCO2e)</label><input
+                                                                type="number" class="calc-input s1-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>DRI Kiln (tCO2e)</label><input
+                                                                type="number" class="calc-input s1-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>EAF/IF (tCO2e)</label><input
+                                                                type="number" class="calc-input s1-input"
+                                                                placeholder="0"></div>
+                                        </div>
+
+                                        <h3>Processing & Auxiliary</h3>
+                                        <div class="grid-2">
+                                                <div class="input-group"><label>Rolling Mill (tCO2e)</label><input
+                                                                type="number" class="calc-input s1-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>Reheating Furnace (tCO2e)</label><input
+                                                                type="number" class="calc-input s1-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>Captive Power Plant
+                                                                (tCO2e)</label><input type="number"
+                                                                class="calc-input s1-input" placeholder="0"></div>
+                                                <div class="input-group"><label>On-site Vehicles (tCO2e)</label><input
+                                                                type="number" class="calc-input s1-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>Auxiliary Fuel Use (tCO2e)</label><input
+                                                                type="number" class="calc-input s1-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>Basic Operations (tCO2e)</label><input
+                                                                type="number" class="calc-input s1-input"
+                                                                placeholder="0"></div>
+                                        </div>
+
+                                        <div class="section-total">
+                                                <span>Scope 1 Total:</span>
+                                                <span id="s1-total-display">0</span> tCO2e
+                                        </div>
+                                </div>
+                        </section>
+
+                        <!-- Scope 2 Section -->
+                        <section id="scope2" class="tab-content">
+                                <div class="card">
+                                        <div class="card-header">
+                                                <h2>Scope 2: Indirect Energy Emissions</h2>
+                                                <p>Emissions from purchased electricity consumed by specific plant
+                                                        areas.</p>
+                                        </div>
+
+                                        <h3>Production Areas (Electricity)</h3>
+                                        <div class="grid-2">
+                                                <div class="input-group"><label>Beneficiation Plant (MWh)</label><input
+                                                                type="number" class="calc-input s2-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>Pelletisation (MWh)</label><input
+                                                                type="number" class="calc-input s2-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>Sinter Plant (MWh)</label><input
+                                                                type="number" class="calc-input s2-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>DRI Kiln (MWh)</label><input
+                                                                type="number" class="calc-input s2-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>EAF/IF (MWh)</label><input type="number"
+                                                                class="calc-input s2-input" placeholder="0"></div>
+                                                <div class="input-group"><label>Rolling Mill (MWh)</label><input
+                                                                type="number" class="calc-input s2-input"
+                                                                placeholder="0"></div>
+                                        </div>
+
+                                        <h3>Utilities & Support</h3>
+                                        <div class="grid-2">
+                                                <div class="input-group"><label>Water Treatment (MWh)</label><input
+                                                                type="number" class="calc-input s2-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>Lighting & HVAC (MWh)</label><input
+                                                                type="number" class="calc-input s2-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>Admin Office (MWh)</label><input
+                                                                type="number" class="calc-input s2-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>Compressed Air Systems
+                                                                (MWh)</label><input type="number"
+                                                                class="calc-input s2-input" placeholder="0"></div>
+                                                <div class="input-group"><label>Automation Systems (MWh)</label><input
+                                                                type="number" class="calc-input s2-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>Motor Drives (MWh)</label><input
+                                                                type="number" class="calc-input s2-input"
+                                                                placeholder="0"></div>
+                                        </div>
+
+                                        <div class="divider"></div>
+                                        <div class="input-group">
+                                                <label>Grid Emission Factor (tCO2e/MWh)</label>
+                                                <input type="number" class="calc-input" id="s2-factor" value="0.7"
+                                                        step="0.01">
+                                                <small>Applies to all electricity consumption above.</small>
+                                        </div>
+
+                                        <div class="section-total">
+                                                <span>Scope 2 Total:</span>
+                                                <span id="s2-total-display">0</span> tCO2e
+                                        </div>
+                                </div>
+                        </section>
+
+                        <!-- Scope 3 Section -->
+                        <section id="scope3" class="tab-content">
+                                <div class="card">
+                                        <div class="card-header">
+                                                <h2>Scope 3: Supply Chain & Lifecycle</h2>
+                                                <p>Indirect emissions from upstream and downstream activities.</p>
+                                        </div>
+
+                                        <h3>Upstream Activities</h3>
+                                        <div class="grid-2">
+                                                <div class="input-group"><label>Raw Material Mining
+                                                                (tCO2e)</label><input type="number"
+                                                                class="calc-input s3-input" placeholder="0"></div>
+                                                <div class="input-group"><label>Material Transport (tCO2e)</label><input
+                                                                type="number" class="calc-input s3-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>Auxiliary Materials
+                                                                (tCO2e)</label><input type="number"
+                                                                class="calc-input s3-input" placeholder="0"></div>
+                                                <div class="input-group"><label>Ferroalloys Input (tCO2e)</label><input
+                                                                type="number" class="calc-input s3-input"
+                                                                placeholder="0"></div>
+                                        </div>
+
+                                        <h3>Downstream & End-of-Life</h3>
+                                        <div class="grid-2">
+                                                <div class="input-group"><label>Packaging & Handling
+                                                                (tCO2e)</label><input type="number"
+                                                                class="calc-input s3-input" placeholder="0"></div>
+                                                <div class="input-group"><label>Product Dispatch (tCO2e)</label><input
+                                                                type="number" class="calc-input s3-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>Construction Use (tCO2e)</label><input
+                                                                type="number" class="calc-input s3-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>Automotive Use (tCO2e)</label><input
+                                                                type="number" class="calc-input s3-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>Scrap Collection (tCO2e)</label><input
+                                                                type="number" class="calc-input s3-input"
+                                                                placeholder="0"></div>
+                                                <div class="input-group"><label>Recycling & Reprocessing
+                                                                (tCO2e)</label><input type="number"
+                                                                class="calc-input s3-input" placeholder="0"></div>
+                                        </div>
+
+                                        <div class="section-total">
+                                                <span>Scope 3 Total:</span>
+                                                <span id="s3-total-display">0</span> tCO2e
+                                        </div>
+                                </div>
+                        </section>
+
+                        <!-- Summary Section -->
+                        <section id="summary" class="tab-content">
+                                <div class="dashboard-grid">
+                                        <div class="card summary-card">
+                                                <h3>Total Emissions</h3>
+                                                <div class="big-number"><span id="grand-total">0</span>
+                                                        <small>tCO2e</small></div>
+                                        </div>
+                                        <div class="card summary-card">
+                                                <h3>Carbon Intensity</h3>
+                                                <div class="big-number"><span id="intensity">0.00</span> <small>tCO2/t
+                                                                Steel</small></div>
+                                        </div>
+                                        <div class="card status-card" id="status-card">
+                                                <h3>CBAM Status</h3>
+                                                <div class="status-indicator">
+                                                        <div class="light red"></div>
+                                                        <div class="light yellow"></div>
+                                                        <div class="light green"></div>
+                                                </div>
+                                                <p id="status-text">Enter data to see status</p>
+                                        </div>
+                                </div>
+
+                                <div class="card chart-card">
+                                        <canvas id="emissionsChart"></canvas>
+                                </div>
+                        </section>
+                </main>
+        </div>
+        <script src="script.js"></script>
+</body>
+
+</html>
